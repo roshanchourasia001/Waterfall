@@ -16,7 +16,7 @@ class WaterfallConfig:
     """Runtime settings for Waterfall."""
 
     api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
-    model: str = field(default_factory=lambda: os.getenv("WATERFALL_MODEL", "gemini-2.0-flash"))
+    model: str = field(default_factory=lambda: os.getenv("WATERFALL_MODEL", "gemini-3.5-flash"))
     voice_name: str = field(default_factory=lambda: os.getenv("WATERFALL_VOICE", "Puck"))
     screen_fps: float = field(default_factory=lambda: float(os.getenv("WATERFALL_FPS", "2")))
     audio_sample_rate: int = 16000

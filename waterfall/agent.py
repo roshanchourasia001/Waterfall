@@ -162,10 +162,14 @@ class WaterfallAgent:
         self.overlay.start()
         self.overlay.set_target(active=True)
 
+        declarations = [
+            types.FunctionDeclaration.from_callable(client=client, callable=fn)
+            for fn in self._tool_map.values()
+        ]
         live_config = types.LiveConnectConfig(
             response_modalities=["AUDIO"],
             system_instruction=types.Content(parts=[types.Part(text=SYSTEM_PROMPT)]),
-            tools=[{"function_declarations": list(self._tool_map.values())}],
+            tools=[types.Tool(function_declarations=declarations)],
             speech_config=types.SpeechConfig(
                 voice_config=types.VoiceConfig(
                     prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=self.config.voice_name)

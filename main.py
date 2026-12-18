@@ -25,8 +25,8 @@ def prompt_provider_settings(config: WaterfallConfig) -> tuple[str, str, str, st
 
     choice = input("Select provider [1-6] (default 1): ").strip() or "1"
     mapping = {
-        "1": ("gemini", "gemini-2.0-flash", None, True),
-        "2": ("gemini", "gemini-2.0-flash", None, False),
+        "1": ("gemini", "gemini-3.5-flash", None, True),
+        "2": ("gemini", "gemini-3.5-flash", None, False),
         "3": ("openai", "gpt-4o", None, False),
         "4": ("groq", "llama-3.3-70b-versatile", "https://api.groq.com/openai/v1", False),
         "5": ("openrouter", "meta-llama/llama-3.3-70b-instruct", "https://openrouter.ai/api/v1", False),
